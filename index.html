@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Elite | Venue & Sports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --surface: #111111;
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #00d4ff;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.03);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.1) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- PAGE SYSTEM --- */
+        .page {
+            display: none;
+            width: 100%;
+            padding: 120px 5% 60px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-outline {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* --- DASHBOARD ELEMENTS --- */
+        .section-header {
+            margin: 60px 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 35px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), transparent);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .card:hover::before {
+            opacity: 0.05;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 100px;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* --- SIDEBAR & ASST --- */
+        .glass-panel {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* --- FORMS --- */
+        input,
+        textarea {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: #111;
+            padding: 50px;
+            border-radius: 32px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            width: 95%;
+            max-width: 500px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+        const GEMINI_API_KEY = "PASTE_KEY_HERE";
+        // Gemini API Hook for future intelligent recommendations
+    </script>
+
+    <nav>
+        <div class="logo">CAMPUS.ELITE</div>
+        <div id="nav-btns">
+            <button class="btn btn-outline" onclick="showPage('landing-page')">Home</button>
+        </div>
+    </nav>
+
+    <section id="landing-page" class="page active" style="text-align: center; padding-top: 18vh;">
+        <h1
+            style="font-size: clamp(3rem, 10vw, 6rem); font-weight: 800; letter-spacing: -4px; line-height: 0.9; margin-bottom: 25px;">
+            RESERVE<br><span style="color: var(--primary)">THE FUTURE.</span>
+        </h1>
+        <p
+            style="color: var(--text-dim); font-size: 1.3rem; margin-bottom: 45px; max-width: 600px; margin-inline: auto;">
+            The ultra-premium booking experience for IIT Bhilai's sports arenas and high-tech seminar halls.
+        </p>
+        <button class="btn btn-primary" style="padding: 18px 50px; font-size: 1.1rem; border-radius: 100px;"
+            onclick="showPage('login-page')">Get Started</button>
+    </section>
+
+    <section id="login-page" class="page">
+        <div class="glass-panel" style="max-width: 450px; margin: 40px auto; text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px; font-weight: 800;">Sign In.</h2>
+            <p style="color: var(--text-dim); margin-bottom: 30px;">Access the campus reservation ecosystem.</p>
+            <input type="email" id="email" placeholder="Campus Email">
+            <input type="password" placeholder="Password">
+            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="handleLogin()">Authorize
+                Access</button>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 15px;" onclick="handleLogin('Demo')">Demo
+                Entry</button>
+        </div>
+    </section>
+
+    <section id="dashboard-page" class="page">
+        <div class="section-header">
+            <div style="width: 12px; height: 40px; background: var(--primary); border-radius: 10px;"></div>
+            <h2>Sports Arenas</h2>
+        </div>
+        <div class="grid" id="sports-grid"></div>
+
+        <div class="section-header">
+            <div style="width: 12px; height: 40px; background: var(--accent); border-radius: 10px;"></div>
+            <h2>Premium Venues</h2>
+        </div>
+        <div class="grid" id="venue-grid"></div>
+
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; margin-top: 80px;">
+            <div>
+                <h3 style="margin-bottom: 25px; font-size: 1.8rem; font-weight: 800;">Your Reservations</h3>
+                <div id="my-bookings" style="display: flex; flex-direction: column; gap: 15px;"></div>
+            </div>
+            <div class="glass-panel">
+                <h3 style="margin-bottom: 10px; font-weight: 800;">AI Intelligence</h3>
+                <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 20px;">Finding you the optimal time
+                    slot...</p>
+                <textarea id="ai-input"
+                    placeholder="e.g., I want to organize a basketball match under lights..."></textarea>
+                <button class="btn btn-primary" style="width: 100%" onclick="getAISuggestion()">Consult AI</button>
+                <p id="ai-response"
+                    style="margin-top: 20px; font-size: 0.95rem; color: var(--accent); font-weight: 600; line-height: 1.5;">
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div id="booking-modal" class="modal">
+        <h3 id="modal-title" style="font-size: 2rem; margin-bottom: 10px; font-weight: 800;">Book Slot</h3>
+        <p id="modal-subtitle" style="color: var(--text-dim); margin-bottom: 30px;"></p>
+        <input type="date" id="book-date">
+        <button class="btn btn-primary" style="width: 100%; padding: 18px;" onclick="confirmBooking()">Secure
+            Slot</button>
+        <button class="btn btn-outline" style="width: 100%; margin-top: 15px; border: none;"
+            onclick="closeModal()">Dismiss</button>
+    </div>
+
+    <script>
+        const sports = ["Football Stadium", "Basketball Arena", "Badminton Pavilion", "Tennis Courts", "Elite Gym"];
+        const venues = ["Grand Auditorium", "Executive Seminar Hall", "Virtual Classroom A1", "Core Conference Room"];
+
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const p = document.getElementById(id);
+            p.classList.add('active');
+            if (id === 'dashboard-page') renderDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleLogin() { showPage('dashboard-page'); }
+
+        function renderDashboard() {
+            document.getElementById('sports-grid').innerHTML = sports.map(s => `
+                <div class="card"><div class="card-content">
+                    <span class="tag">Arena</span>
+                    <h3>${s}</h3>
+                    <p>Olympic-grade facilities with smart lighting and climate control.</p>
+                    <button class="btn btn-primary" style="width: 100%" onclick="openModal('${s}')">Reserve Now</button>
+                </div></div>`).join('');
+
+            document.getElementById('venue-grid').innerHTML = venues.map(v => `
+                <div class="card"><div class="card-content">
+                    <span class="tag" style="color: var(--secondary); background: rgba(168,85,247,0.1)">Venue</span>
+                    <h3>${v}</h3>
+                    <p>State-of-the-art acoustics and 4K projection for campus events.</p>
+                    <button class="btn btn-outline" style="width: 100%" onclick="openModal('${v}')">Book Room</button>
+                </div></div>`).join('');
+            renderBookings();
+        }
+
+        let selectedFacility = "";
+        function openModal(name) {
+            selectedFacility = name;
+            document.getElementById('modal-title').innerText = name;
+            document.getElementById('booking-modal').style.display = 'block';
+            setTimeout(() => document.getElementById('booking-modal').style.transform = 'translate(-50%, -50%) scale(1)', 10);
+        }
+
+        function closeModal() { document.getElementById('booking-modal').style.display = 'none'; }
+
+        function confirmBooking() {
+            const date = document.getElementById('book-date').value;
+            if (!date) return;
+            const b = { facility: selectedFacility, date: date, time: "18:00 - 20:00" };
+            let logs = JSON.parse(localStorage.getItem('elite_bookings') || '[]');
+            logs.unshift(b);
+            localStorage.setItem('elite_bookings', JSON.stringify(logs));
+            closeModal(); renderBookings();
+        }
+
+        function renderBookings() {
+            const list = document.getElementById('my-bookings');
+            const data = JSON.parse(localStorage.getItem('elite_bookings') || '[]');
+            list.innerHTML = data.length ? data.map(b => `
+                <div class="glass-panel" style="padding: 15px 25px; display: flex; justify-content: space-between; align-items: center;">
+                    <div><h4 style="font-weight: 800;">${b.facility}</h4><p style="font-size: 0.8rem;">${b.date}</p></div>
+                    <span style="color: var(--primary); font-weight: 700;">${b.time}</span>
+                </div>`).join('') : "<p style='color: var(--text-dim)'>No active reservations found.</p>";
+        }
+
+        function getAISuggestion() {
+            const res = document.getElementById('ai-response');
+            res.innerText = "Processing campus data...";
+            setTimeout(() => res.innerText = "✦ STRATEGY: For high-energy practice, I suggest the 07:00 PM slot at the Stadium. For focused meetings, Seminar Hall B is quietest during morning hours.", 1000);
+        }
+    </script>
+</body>
+
+</html>
